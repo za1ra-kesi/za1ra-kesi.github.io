@@ -1,12 +1,45 @@
-function scrollTrack(id, offset) {
-  document.getElementById(id).scrollBy({ left: offset, behavior: 'smooth' });
-}
-
 document.addEventListener('mousemove', (e) => {
   const x = (e.clientX / window.innerWidth - 0.5) * 30;
   const y = (e.clientY / window.innerHeight - 0.5) * 30;
   document.getElementById('orb1').style.transform = `translate(${x}px, ${y}px)`;
   document.getElementById('orb2').style.transform = `translate(${-x}px, ${-y}px)`;
+});
+
+// Плавная горизонтальная прокрутка блоков 01, 02 и 03 от движения курсора мыши
+document.querySelectorAll('.h-scroll').forEach((track) => {
+  let targetScroll = 0;
+  let isHovering = false;
+
+  track.addEventListener('mouseenter', () => {
+    isHovering = true;
+    targetScroll = track.scrollLeft;
+  });
+
+  track.addEventListener('mouseleave', () => {
+    isHovering = false;
+  });
+
+  track.addEventListener('mousemove', (e) => {
+    const rect = track.getBoundingClientRect();
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 0) return;
+
+    const rawRatio = (e.clientX - rect.left) / rect.width;
+    const clampedRatio = Math.max(0, Math.min(1, (rawRatio - 0.12) / 0.76));
+    targetScroll = clampedRatio * maxScroll;
+  });
+
+  function smoothPan() {
+    if (isHovering) {
+      const diff = targetScroll - track.scrollLeft;
+      if (Math.abs(diff) > 0.4) {
+        track.scrollLeft += diff * 0.08;
+      }
+    }
+    requestAnimationFrame(smoothPan);
+  }
+
+  requestAnimationFrame(smoothPan);
 });
 
 const themeBtn = document.getElementById('themeBtn');
