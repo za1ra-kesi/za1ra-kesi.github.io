@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Unbounded", "Manrope", sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg2);
+  --color-panel: var(--c-panel);
+  --color-panel2: var(--c-panel2);
+  --color-line: var(--c-line);
+  --color-line2: var(--c-line2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-em: var(--c-em);
+  --color-am: var(--c-am);
+  --color-co: var(--c-co);
+  --color-onem: var(--c-on-em);
+  --color-onam: var(--c-on-am);
+}
+
+:root,
+[data-theme="dark"] {
+  --c-bg: #05130f;
+  --c-bg2: #08201a;
+  --c-panel: rgba(12, 36, 29, 0.74);
+  --c-panel2: rgba(18, 48, 39, 0.86);
+  --c-line: rgba(94, 234, 182, 0.16);
+  --c-line2: rgba(94, 234, 182, 0.36);
+  --c-ink: #f0fbf6;
+  --c-muted: #98bdb0;
+  --c-em: #3ee6a8;
+  --c-am: #ffc24b;
+  --c-co: #ff8e6b;
+  --c-on-em: #04231a;
+  --c-on-am: #2a1a02;
+  --c-grad1: #3ee6a8;
+  --c-grad2: #ffc24b;
+  --c-glow1: rgba(16, 185, 129, 0.34);
+  --c-glow2: rgba(245, 158, 11, 0.24);
+  --c-glow3: rgba(62, 230, 168, 0.16);
+  --c-grid: rgba(94, 234, 182, 0.075);
+}
+
+[data-theme="light"] {
+  --c-bg: #f2ede2;
+  --c-bg2: #eae4d5;
+  --c-panel: rgba(255, 253, 248, 0.88);
+  --c-panel2: rgba(255, 253, 248, 0.97);
+  --c-line: rgba(8, 66, 49, 0.14);
+  --c-line2: rgba(8, 66, 49, 0.34);
+  --c-ink: #082a21;
+  --c-muted: #4c6b60;
+  --c-em: #0a7a55;
+  --c-am: #a85f05;
+  --c-co: #c24e26;
+  --c-on-em: #f4fff9;
+  --c-on-am: #fff8ec;
+  --c-grad1: #0a8a5f;
+  --c-grad2: #c2760a;
+  --c-glow1: rgba(16, 185, 129, 0.22);
+  --c-glow2: rgba(245, 158, 11, 0.24);
+  --c-glow3: rgba(62, 230, 168, 0.18);
+  --c-grid: rgba(8, 66, 49, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--c-em);
+  color: var(--c-on-em);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--c-em) 45%, transparent);
+  border-radius: 999px;
+  border: 2px solid var(--c-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-em);
+}
+
+/* ---------- shared pieces ---------- */
+
+.grad-text {
+  background: linear-gradient(100deg, var(--c-grad1), var(--c-grad2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bento {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid var(--c-line);
+  background: var(--c-panel);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, background-color 0.35s;
+}
+.bento:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-line2);
+  background: var(--c-panel2);
+}
+
+/* ---------- background ---------- */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+/* Promote the blurred orbs only while the pointer parallax is actually moving;
+   keeping them as separate layers while idle makes every animation frame blend
+   three huge blurred textures and pegs the CPU. */
+.is-parallax .orb {
+  will-change: transform;
+}
+.orb-a {
+  width: min(64vw, 800px);
+  height: min(64vw, 800px);
+  top: -20%;
+  left: -14%;
+  background: radial-gradient(circle, var(--c-glow1) 0%, transparent 68%);
+  transform: translate(calc(var(--px, 0) * 36px), calc(var(--py, 0) * 28px));
+}
+.orb-b {
+  width: min(58vw, 720px);
+  height: min(58vw, 720px);
+  bottom: -24%;
+  right: -12%;
+  background: radial-gradient(circle, var(--c-glow2) 0%, transparent 68%);
+  transform: translate(calc(var(--px, 0) * -30px), calc(var(--py, 0) * -22px));
+}
+.orb-c {
+  width: min(44vw, 520px);
+  height: min(44vw, 520px);
+  top: 34%;
+  left: 44%;
+  background: radial-gradient(circle, var(--c-glow3) 0%, transparent 70%);
+  transform: translate(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 18px));
+}
+
+.grid-overlay {
+  background-image: linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 62% at 50% 0%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 95% 62% at 50% 0%, #000 18%, transparent 78%);
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+/* ---------- marquee ---------- */
+
+.marquee-track {
+  animation: marquee 34s linear infinite;
+  will-change: transform;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-track:hover,
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- css 3d cube ---------- */
+
+.scene-3d {
+  perspective: 900px;
+}
+.cube {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  transform-style: preserve-3d;
+  animation: cube-spin 16s linear infinite;
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid var(--c-line2);
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--c-ink);
+}
+.cube-face--front {
+  transform: translateZ(42px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c-em) 60%, transparent), color-mix(in srgb, var(--c-em) 16%, transparent));
+}
+.cube-face--back {
+  transform: rotateY(180deg) translateZ(42px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c-am) 62%, transparent), color-mix(in srgb, var(--c-am) 16%, transparent));
+}
+.cube-face--right {
+  transform: rotateY(90deg) translateZ(42px);
+  background: color-mix(in srgb, var(--c-co) 34%, transparent);
+}
+.cube-face--left {
+  transform: rotateY(-90deg) translateZ(42px);
+  background: color-mix(in srgb, var(--c-em) 30%, transparent);
+}
+.cube-face--top {
+  transform: rotateX(90deg) translateZ(42px);
+  background: color-mix(in srgb, var(--c-am) 38%, transparent);
+}
+.cube-face--bottom {
+  transform: rotateX(-90deg) translateZ(42px);
+  background: color-mix(in srgb, var(--c-co) 28%, transparent);
+}
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+
+/* ---------- mood blobs ---------- */
+
+.blob {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
+  filter: blur(30px);
+  opacity: 0.4;
+}
+.blob-1 {
+  width: 55%;
+  aspect-ratio: 1;
+  left: -8%;
+  top: -12%;
+}
+.blob-2 {
+  width: 48%;
+  aspect-ratio: 1;
+  right: -6%;
+  bottom: -14%;
+}
+
+/* ---------- hero scroll cue (compositor-only) ---------- */
+
+.scroll-cue-dot {
+  animation: scroll-cue 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ---------- canvas handle pulse ---------- */
+
+.handle-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: handle-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes handle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ---------- rotating ring ---------- */
+
+.ring-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring-spin 26s linear infinite, ring-hue 10s linear infinite;
+  will-change: transform, filter;
+}
+@keyframes ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ring-hue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .cube,
+  .orb,
+  .blob,
+  .handle-pulse,
+  .ring-spin,
+  .scroll-cue-dot {
+    animation: none !important;
+  }
+}
